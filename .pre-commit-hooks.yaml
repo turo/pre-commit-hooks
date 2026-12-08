@@ -41,24 +41,32 @@
   entry: hooks/golang/go-test-unit.sh
   language: script
   files: '\.go$'
+  pass_filenames: false
+  require_serial: true
 - id: go-build
   name: "go-build: Check compilation"
   description: "Runs `go build`, requires golang"
   entry: hooks/golang/go-build.sh
   language: 'script'
   files: '\.go$'
+  pass_filenames: false
+  require_serial: true
 - id: go-mod-tidy
   name: "go-mod-tidy: Clean up go.mod and go.sum"
   description: "Runs `go mod tidy -v`, requires golang"
   entry: hooks/golang/go-mod-tidy.sh
   language: 'script'
   files: '\.go$'
+  pass_filenames: false
+  require_serial: true
 - id: go-vet
   name: "go-vet: Linting checks not caught by compiler"
   description: "Runs `go vet`, requires golang"
   entry: hooks/golang/go-vet.sh
   language: 'script'
   files: '\.go$'
+  pass_filenames: false
+  require_serial: true
 - id: go-fmt
   name: "go-fmt: Style formatting"
   description: "Runs `go fmt`, requires golang"
@@ -78,6 +86,8 @@
   entry: hooks/golang/gomarkdoc.sh
   language: script
   files: \.go$
+  pass_filenames: false
+  require_serial: true
 ######################
 # Yaml related hooks
 # These only have shell dependencies
