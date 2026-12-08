@@ -1,0 +1,11 @@
+name: PR Checklist
+
+on:
+  pull_request:
+    types: [edited, opened, reopened, synchronize]
+    branches: [main]
+
+jobs:
+  pr-lint:
+    name: PR Lint
+    uses: turo/actions-common-tooling/.github/workflows/reusable-workflow.pr-lint.yaml@v1
